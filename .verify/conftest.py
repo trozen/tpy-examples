@@ -5,10 +5,12 @@ verified the moment it lands, with no registration step. The compiler comes
 from the `tpy` submodule through this directory's venv (see pyproject.toml);
 the tests must never fall through to some other `tpy` on PATH, because then a
 green run would say nothing about the version the examples claim to target.
+The one exception is explicit: `make test TPY=<checkout>`.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -21,6 +23,10 @@ VERIFY_DIR = Path(__file__).resolve().parent
 REPO_ROOT = VERIFY_DIR.parent
 COMPILER_DIR = VERIFY_DIR / "tpy"
 EXPECTED_DIR = VERIFY_DIR / "expected"
+
+# Set by `make test TPY=<checkout>`; None means the pinned submodule.
+CUSTOM_COMPILER = os.environ.get("TPY_CHECKOUT")
+VENV_DIR = VERIFY_DIR / (".venv-custom" if CUSTOM_COMPILER else ".venv")
 
 # Per-example settings live in expected/<id>.json, next to the recording.
 # An example with no file is built and run, and its stdout compared. Keys:
@@ -41,6 +47,9 @@ CONFIG_KEYS = {"args", "build_only", "output_files"}
 # time, `123.45 numbers/second`, which varies the same way.
 _TIME_LINE = re.compile(r"^(TIME|time:|elapsed\[ms\]:) [0-9.e+-]+$", re.MULTILINE)
 _RATE_LINE = re.compile(r"^[0-9.e+-]+ (numbers/second)$", re.MULTILINE)
+# basics/hello prints the compiler version, which would otherwise fail it on
+# every bump and under every other compiler.
+_VERSION = re.compile(r"\(version [0-9][^)\s]*\)")
 
 # Where the examples live, and how each category is laid out: "dirs" is one
 # directory per example with the entry point at <name>/<name>.py, "files" is
@@ -124,7 +133,9 @@ EXAMPLES = discover()
 
 
 def normalize(stdout: str) -> str:
-    return _RATE_LINE.sub(r"<elapsed> \1", _TIME_LINE.sub(r"\1 <elapsed>", stdout))
+    stdout = _TIME_LINE.sub(r"\1 <elapsed>", stdout)
+    stdout = _RATE_LINE.sub(r"<elapsed> \1", stdout)
+    return _VERSION.sub("(version <version>)", stdout)
 
 
 def tpy(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -147,19 +158,31 @@ def pytest_configure(config):
     # Erroring here gives one clear message instead of a wall of failures from
     # tests that cannot do their job. Skipping would be worse: the suite would
     # report success having verified nothing.
-    if not (COMPILER_DIR / "pyproject.toml").exists():
+    if CUSTOM_COMPILER and config.getoption("--bless"):
+        raise pytest.UsageError("only the pinned compiler may record outputs")
+    if not CUSTOM_COMPILER and not (COMPILER_DIR / "pyproject.toml").exists():
         raise pytest.UsageError(
             "the compiler submodule is not checked out -- run "
             "`git submodule update --init .verify/tpy` from the repo root"
         )
     found = shutil.which("tpy")
-    if not found or VERIFY_DIR / ".venv" not in Path(found).resolve().parents:
+    if not found or VENV_DIR not in Path(found).resolve().parents:
         raise pytest.UsageError(
             f"`tpy` resolves to {found or 'nothing'}, not to this harness's venv "
             "-- run the tests through `make test` or `uv run pytest` in .verify/"
         )
     if not EXAMPLES:
         raise pytest.UsageError(f"no examples found under {', '.join(CATEGORIES)}")
+
+
+def pytest_report_header(config) -> list[str]:
+    version = tpy(["--version"], cwd=REPO_ROOT).stdout.strip()
+    if CUSTOM_COMPILER:
+        return [f"compiler: {version} from {CUSTOM_COMPILER}, NOT the pinned one"]
+    return [
+        f"compiler: {version}, the one pinned as .verify/tpy",
+        "to test another: make test TPY=/path/to/tpy-lang",
+    ]
 
 
 @pytest.fixture(scope="session", params=EXAMPLES, ids=[e.id for e in EXAMPLES])

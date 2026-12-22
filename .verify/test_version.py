@@ -15,7 +15,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from conftest import REPO_ROOT, tpy
+import pytest
+
+from conftest import CUSTOM_COMPILER, REPO_ROOT, tpy
+
+pytestmark = pytest.mark.skipif(
+    CUSTOM_COMPILER is not None,
+    reason="the docs describe the pinned compiler, not the one given as TPY",
+)
 
 # `pip install "tpy-lang==0.5.1"`, `"tpy-lang[bundled]~=0.6.0"`, ...
 _INSTALL_PIN = re.compile(r"tpy-lang(?:\[\w+\])?(==|~=)(\S+?)\"")

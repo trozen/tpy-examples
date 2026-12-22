@@ -15,5 +15,6 @@ __pycache__/
 /shedskin/oliva2/oliva.pgm
 /shedskin/path_tracing/pt.ppm
 
-# Verification harness venv
+# Verification harness venvs
 /.verify/.venv
+/.verify/.venv-custom

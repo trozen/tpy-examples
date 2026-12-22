@@ -1,1 +1,1 @@
-Hello from TurboPython! (version 0.7.0)
+Hello from TurboPython! (version <version>)
