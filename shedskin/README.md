@@ -35,7 +35,7 @@ Examples are added in small batches, and appear here only once they fully work.
 
 | | example | description | lines |
 | --- | ------- | ----------- | ----- |
-| | [adatron](adatron/) | Adatron SVM with a polynomial kernel | 203 |
+| | [adatron](adatron/) | Adatron SVM with a polynomial kernel | 210 |
 | | [ant](ant/) | Ant Colony Optimization for the Travelling Salesman Problem | 175 |
 | | [collatz](collatz/) | Collatz (3x+1) delay records, using multistep lookup tables | 102 |
 | <img src="doom/images/doom.png" height="90"> | [doom](doom/) | DOOM WAD renderer, drawn with SDL2 | 1496 |

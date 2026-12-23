@@ -12,7 +12,7 @@ from tpy import int32, Own
 from easing import out_sine
 from engine import Scene, Terminal
 from geometry import Coord, TERMINAL_ROW_SCALE, find_length_of_line
-from graphics import Color, Gradient, choose_color, hex_color, hex_colors, shift_color_towards
+from graphics import Color, Gradient, hex_color, hex_colors, shift_color_towards
 
 FLAME_COLORS = ["ffffff", "c8e6ff", "6fb1ff", "2f5fd0"]  # core to the tips
 FLAME_SYMBOLS = ["█", "▓", "▒", "░"]
@@ -28,7 +28,7 @@ BURST_AT = 4  # the wave frame on which the burst of light goes off
 # and the share of the canvas it still covers.
 BURST_SYMBOLS = ["█", "█", "▓", "▒", "░", "░"]
 BURST_COLORS = ["ffffff", "ffffff", "e0f2ff", "b8dcff", "7fb3ff", "3d6fd0"]
-BURST_COVER: list[float] = [1.0, 1.0, 0.8, 0.55, 0.3, 0.12]
+BURST_COVER = [1.0, 1.0, 0.8, 0.55, 0.3, 0.12]
 PLASMA_SYMBOLS = ["░", "▒", "▓", "*", "+", "#", "%", "&", "@", "·"]
 PLASMA_COLORS = ["ffffff", "d8f0ff", "9ad7ff", "7fdbff", "c9a6ff"]
 PLASMA_FRAMES_MIN = 6  # flickers before a character settles
@@ -108,7 +108,7 @@ class Spawn:
             if random.random() >= INSTANT_CHANCE:
                 for _ in range(random.randint(PLASMA_FRAMES_MIN, PLASMA_FRAMES_MAX)):
                     symbol = random.choice(PLASMA_SYMBOLS)
-                    color = choose_color(plasma_colors)
+                    color = random.choice(plasma_colors)
                     cool.add_frame(symbol, random.randint(1, 3), color)
             final_color = final_colors[home]
             pale_blue = plasma_colors[2]
@@ -120,7 +120,7 @@ class Spawn:
 
     def flicker(self) -> None:
         """Let each flame grow or shrink a little, keeping neighbours alike."""
-        jittered: list[float] = []
+        jittered = []
         for length in self.flame_length:
             jittered.append(max(0.55, min(length + random.uniform(-0.25, 0.25), 1.5)))
         for i in range(SECTORS):

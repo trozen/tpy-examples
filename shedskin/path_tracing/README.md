@@ -94,10 +94,10 @@ Body(Sphere(V3(-1.1, 2.8, 0.0), 0.5), Box(Chrome(V3(0.8, 0.8, 0.8))))
 
 **`hit` is a `Ptr[Body]`.** `trace()` scans the object list for the nearest
 intersection and remembers the winner. In TurboPython a container owns its
-elements, so binding `o = self.scene.objects[i]` by value would copy a `Body`
-per test. `Ptr[Body]` is a non-owning pointer into the list, and it is
-nullable, so `hit = None` and `if hit is None:` survive verbatim from the
-original.
+elements, and `o = self.scene.objects[i]` refers to one of them for that step of
+the loop only. `Ptr[Body]` is a non-owning pointer into the list that can
+outlive the step, and it is nullable, so starting from `None` and
+`if hit is None:` work as in the original.
 
 **`Own[V3]` on the vector methods.** `add`, `sub`, `mul`, `muls`, `divs`,
 `normalize` and `getNormal` each build a fresh vector and hand it back;
@@ -130,7 +130,7 @@ channel of every pixel.
 - The driver loop at module scope moved into an `if __name__ == '__main__':`
   block, with `t0` initialised before the loop. The original assigns it only
   at `n == 5`, which the compiler cannot prove is always reached.
-- `ITERATIONS` gained a `Final[int32]` annotation.
+- `ITERATIONS` gained a `Final` annotation.
 
 **Added: a sample count on the command line.** `main()` takes its sample
 count as an argument rather than reading the `ITERATIONS` global, and with no

@@ -208,17 +208,15 @@ the rest of the surface darkens away.
 - **Call arguments evaluate right to left.** Where one expression made several
   random draws, the draws are bound to locals first: decrypt's typing frame,
   the fire's starting cell, a spark's target, and a sandstorm grain's symbol
-  and shade. Tracked i- **`list.sort(key=...)` is missing, and a `sorted(key=lambda ...)` that
+  and shade. Tracked in tpy-lang's `BUGS.md`
+  (`subexpression-right-to-left-eval`).
+- **`list.sort(key=...)` is missing, and a `sorted(key=lambda ...)` that
   captures `self` is refused.** `Terminal.characters()` and `grouped()` sort
   `(key, ..., id)` tuples. Tracked in tpy-lang's `TODO.md` ("`key=` keyword
   on `list.sort()`") and `BUGS.md` (`sorted-key-lambda-self-capture-rejects`).
 - **`int(text, 16)` is missing.** `hex_color` looks each digit up in
   `"0123456789abcdef"`. Tracked in tpy-lang's `TODO.md` ("`int(text, base)`
   two-argument form").
-- **`random.choice` can't infer its element type for a list of records.**
-  `graphics.choose_color` indexes with `random.randint(0, len(colors) - 1)`,
-  which draws exactly as `choice` does. Tracked in tpy-lang's `BUGS.md`
-  (`random-choice-record-list-rejects`).
 - **A name bound in one `if` branch and reused as a loop variable in another
   isn't declared there.** crumble's reset loop failed to compile (`'char_id'
   was not declared in this scope`) until it got a name of its own. Tracked in
@@ -233,31 +231,21 @@ the rest of the surface darkens away.
   builder-trace limits hit by a real CLI").
 - **Smaller constructs the code generator doesn't handle yet** were rewritten
   with a local, a loop or a helper. Each compiles fine in its rewritten form:
-  - `[" "] * width` appended to a list
-  - `"".join(cells[row])`
-  - appending an element of a list parameter
   - iterating a field of a field, or of a list element (`self.rows[i].typed`)
   - iterating an `Own[list]` parameter
-  - iterating a method call's result (`for b in s.encode():`)
   - discarding what `list.pop(i)` returns on a list of records (`del xs[i]`
     works)
   - `spectrum[round(x)]`
   - indexing a tuple loop variable, or the tuple `list.pop()` returns
-  - a method call's result used directly as an argument
-  - a local alias of a record field (`canvas = self.term.canvas`)
   - a field of a temporary (`Gradient(...).spectrum`)
   - `x.f and x.f not in names`, testing a field inside `and`
-  - a conditional expression, or a method's list result, assigned to a field
-    in `__init__`
+  - a method's list result assigned to a field in `__init__`
   - `==` between an `Optional` record field and a record (matrix tests
     `is not None` first)
 
-  In the same vein, `own_iter()` still warned about copying a list it should
-  have moved, so matrix pops its columns off instead. Of these, tpy-lang's
-  `BUGS.md` tracks the discarded `list.pop(i)`
+  Of these, tpy-lang's `BUGS.md` tracks the discarded `list.pop(i)`
   (`list-pop-discarded-result-rejects`), the tuple `list.pop()` returns
-  (`pop-result-tuple-subscript-rejects`), `own_iter()`
-  (`own-iter-spurious-copy-warning`) and the `Optional` record `==`
+  (`pop-result-tuple-subscript-rejects`) and the `Optional` record `==`
   (`record-compare-operand-form-rejects`); the rest are not filed upstream
   yet.
 

@@ -2,18 +2,18 @@ import math
 import time
 from typing import Final
 
-WIDTH = 100
-HEIGHT = 50
-MAX_ITER = 1000
+WIDTH: Final = 100
+HEIGHT: Final = 50
+MAX_ITER: Final = 1000
 
 # Mandelbrot set bounds
-X_MIN: Final[float] = -2.5
-X_MAX: Final[float] = 1.0
-Y_MIN: Final[float] = -1.25
-Y_MAX: Final[float] = 1.25
+X_MIN: Final = -2.5
+X_MAX: Final = 1.0
+Y_MIN: Final = -1.25
+Y_MAX: Final = 1.25
 
 # ASCII gradient from dark to light
-CHARS = " .,:;+*?%S#@"
+CHARS: Final = " .,:;+*?%S#@"
 
 
 def mandelbrot(cx: float, cy: float) -> int:

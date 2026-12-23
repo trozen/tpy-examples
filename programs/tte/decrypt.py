@@ -6,7 +6,7 @@ import random
 from tpy import int32, Own
 
 from engine import EventKind, Scene, Terminal, split_characters
-from graphics import Color, Direction, Gradient, choose_color, hex_colors
+from graphics import Color, Direction, Gradient, hex_colors
 
 TYPING_SPEED = 2
 CIPHERTEXT_COLORS = ["008000", "00cb00", "00ff00"]
@@ -49,14 +49,14 @@ class Decrypt:
             character = self.term.chars[char_id]
             typing = Scene("typing")
             for block in ["▉", "▓", "▒", "░"]:
-                typing.add_frame(block, 2, choose_color(cipher_colors))
+                typing.add_frame(block, 2, random.choice(cipher_colors))
             symbol = random.choice(symbols)
-            typing.add_frame(symbol, 1, choose_color(cipher_colors))
+            typing.add_frame(symbol, 1, random.choice(cipher_colors))
             character.add_scene(typing)
             self.typing_pending.append(char_id)
         for char_id in self.term.characters():
             character = self.term.chars[char_id]
-            color = choose_color(cipher_colors)
+            color = random.choice(cipher_colors)
             fast = Scene("fast_decrypt")
             for _ in range(80):
                 fast.add_frame(random.choice(symbols), 2, color)

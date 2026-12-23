@@ -118,9 +118,8 @@ class Screen:
     def show(self, frame: str) -> None:
         self.frames += 1
         if not self.tty:
-            data = frame.encode()
-            for byte in data:
-                self.digest = ((self.digest ^ int64(byte)) * 16777619) & 0xFFFFFFFF
+            for byte in frame.encode():
+                self.digest = ((self.digest ^ byte) * 16777619) & 0xFFFFFFFF
             return
         if self.frame_rate > 0:
             delay = 1 / self.frame_rate - (time.monotonic() - self.last_frame_time)
@@ -217,7 +216,7 @@ def run(name: str, text: str, width: int32, height: int32, screen: Screen,
 
 
 def read_stdin() -> str:
-    chunks: list[bytes] = []
+    chunks = []
     while True:
         chunk = os.read(0, 65536)
         if not chunk:

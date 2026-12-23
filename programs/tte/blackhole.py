@@ -8,7 +8,7 @@ from tpy import int32, Own
 from easing import in_cubic, in_expo, in_out_sine, out_expo
 from engine import EventKind, Path, Scene, Sync, Terminal
 from geometry import Coord, TERMINAL_ROW_SCALE, find_coords_on_circle
-from graphics import Color, Direction, Gradient, choose_color, hex_color, hex_colors
+from graphics import Color, Direction, Gradient, hex_color, hex_colors
 
 BLACKHOLE_COLOR = "ffffff"
 STAR_COLORS = ["ffcc0d", "ff7326", "ff194d", "bf2669", "702a8c", "049dbf"]
@@ -33,8 +33,9 @@ class Blackhole:
 
     def __init__(self, term: Own[Terminal]) -> None:
         self.term = term
-        self.radius = TERMINAL_ROW_SCALE * max(min(round(self.term.canvas.width() * 0.3),
-                                                   round(self.term.canvas.height() * 0.2)), 3)
+        canvas = self.term.canvas
+        self.radius = TERMINAL_ROW_SCALE * max(min(round(canvas.width() * 0.3),
+                                                   round(canvas.height() * 0.2)), 3)
         self.ring = []
         self.in_ring = set()
         self.awaiting_ring = []
@@ -86,7 +87,7 @@ class Blackhole:
             character = self.term.chars[char_id]
             self.term.set_visible(char_id, True)
             star_symbol = random.choice(STAR_SYMBOLS)
-            star_color = choose_color(star_gradient.spectrum)
+            star_color = random.choice(star_gradient.spectrum)
             star = Scene("star")
             star.add_frame(star_symbol, 1, star_color)
             character.add_scene(star)
@@ -128,7 +129,7 @@ class Blackhole:
                 point = Scene("point")
                 for _ in range(3):
                     for symbol in UNSTABLE_SYMBOLS:
-                        point.add_frame(symbol, 3, choose_color(star_colors))
+                        point.add_frame(symbol, 3, random.choice(star_colors))
                 character.add_scene(point)
                 character.add_path("collapse", fall, end_scene="point")
                 self.point_char = char_id
@@ -151,7 +152,7 @@ class Blackhole:
             settle = Path(random.randint(4, 6) / 100)
             settle.ease = in_cubic
             settle.add_waypoint(home)
-            explode_color = choose_color(star_colors)
+            explode_color = random.choice(star_colors)
             flash = Scene("explode")
             flash.add_frame(character.input_symbol, 1, explode_color)
             character.add_scene(flash)

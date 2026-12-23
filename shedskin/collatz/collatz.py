@@ -29,12 +29,12 @@ def step(n: int64, extra: bool = False) -> int64:
 
 def main() -> None:
     N: int64 = 10000000
-    K: int64 = 17
+    K = 17
     bmask = 2**K-1
 
     # lookups to perform K steps in one
-    lookup_multistep: list[int64] = [i for i in range(0, 2**K)]
-    lookup_c: list[int64] = [0 for _ in lookup_multistep]
+    lookup_multistep = [i for i in range(0, 2**K)]
+    lookup_c = [0 for _ in lookup_multistep]
 
     for k in range(K):
         lookup_c = [c + (i%2) for (i, c) in zip(lookup_multistep, lookup_c)]
@@ -45,7 +45,7 @@ def main() -> None:
     # lookup for final steps (< 2**K)
     lookup_tail = [0]
     for n in range(1, 2**K):
-        steps: int64 = 0
+        steps = 0
         while n != 1:
             n = step(n)
             steps += 1

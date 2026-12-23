@@ -30,7 +30,7 @@ When writing or modifying `.py` files compiled by tpy:
 tpy --install-agent-docs docs/
 ```
 
-Examples target **tpy-lang 0.7.0**, the release whose `v0.7.0` tag is pinned as
+Examples target **tpy-lang 0.8.0**, the release whose `v0.8.0` tag is pinned as
 the `.verify/tpy` submodule. A pre-release pins a commit of tpy-lang instead;
 the submodule pointer is the only record of that commit, so do not repeat the
 hash in prose. When the compiler moves, move the

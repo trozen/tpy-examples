@@ -7,7 +7,7 @@ from tpy import int32, Own, copy
 
 from engine import EventKind, Grouping, Path, Scene, Sync, Terminal
 from geometry import Coord
-from graphics import Color, Direction, Gradient, choose_color, hex_colors
+from graphics import Color, Direction, Gradient, hex_colors
 
 GLITCH_LINE_COLORS = ["ffffff", "ff0000", "00ff00", "0000ff", "ffffff"]
 NOISE_COLORS = ["1e1e1f", "3c3b3d", "6d6c70", "a2a1a6", "cbc9cf", "ffffff"]
@@ -95,7 +95,7 @@ class VHSTape:
             snow = Scene("snow")
             for _ in range(25):
                 snow_symbol = random.choice(SNOW_SYMBOLS)
-                snow.add_frame(snow_symbol, 2, choose_color(noise_colors))
+                snow.add_frame(snow_symbol, 2, random.choice(noise_colors))
             snow.add_frame(symbol, 1, color)
             character.add_scene(snow)
             final_redraw = Scene("final_redraw")
@@ -105,7 +105,7 @@ class VHSTape:
             final_snow = Scene("final_snow")
             for _ in range(30):
                 snow_symbol = random.choice(SNOW_SYMBOLS)
-                final_snow.add_frame(snow_symbol, 2, choose_color(noise_colors))
+                final_snow.add_frame(snow_symbol, 2, random.choice(noise_colors))
             character.add_scene(final_snow)
         self.lines.append(copy(chars))
 
@@ -165,7 +165,7 @@ class VHSTape:
             if random.random() < 0.3:
                 delta = 1 if random.random() < 0.3 else -1
             self.wave_top = max(2, min(self.wave_top + delta, self.term.canvas.text_top))
-        new_lines: list[int32] = []
+        new_lines = []
         for row in range(self.wave_top - 2, self.wave_top + 1):
             line = row - (self.term.canvas.text_bottom - 1)
             if 0 <= line < len(self.lines):
@@ -194,7 +194,7 @@ class VHSTape:
     def glitching(self) -> None:
         if not self.wave_lines or self.lines_movement_complete(self.wave_lines):
             self.glitch_wave()
-        still_glitching: list[int32] = []
+        still_glitching = []
         for line in self.glitch_lines:
             if not self.line_movement_complete(line):
                 still_glitching.append(line)

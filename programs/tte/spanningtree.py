@@ -10,7 +10,7 @@ from engine import Terminal
 
 
 def _visited_from(term: Terminal, start: int32) -> Own[list[bool]]:
-    visited: list[bool] = []
+    visited = []
     for _ in range(len(term.chars)):
         visited.append(False)
     visited[start] = True
@@ -39,7 +39,7 @@ def prims_order(term: Terminal, start: int32) -> Own[list[int32]]:
 
 
 def unvisited_neighbors(term: Terminal, char_id: int32, visited: list[bool]) -> Own[list[int32]]:
-    found: list[int32] = []
+    found = []
     for neighbor in term.neighbors(char_id):
         if not visited[neighbor] and term.canvas.coord_is_in_text(term.chars[neighbor].input_coord):
             found.append(neighbor)

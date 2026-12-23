@@ -9,7 +9,7 @@ from tpy import int32, Own
 from easing import in_out_quad, in_out_sine, out_sine
 from engine import Path, Scene, Sync, Terminal
 from geometry import Coord, TERMINAL_ROW_SCALE, find_coords_in_circle, find_coords_on_circle
-from graphics import Color, Direction, Gradient, choose_color, hex_color, hex_colors
+from graphics import Color, Direction, Gradient, hex_color, hex_colors
 
 BASE_COLORS = ["31a0d4"]
 FLASH_COLOR = "f2ea79"
@@ -41,7 +41,7 @@ class Swarm:
         unswarmed = self.term.characters()
         unswarmed.reverse()
         while unswarmed:
-            swarm: list[int32] = []
+            swarm = []
             for _ in range(swarm_size):
                 if unswarmed:
                     swarm.append(unswarmed.pop())
@@ -65,7 +65,7 @@ class Swarm:
         area_radius = max(small_side // 6, 1) * TERMINAL_ROW_SCALE
         for swarm in self.swarms:
             # Out of the swarm's color to a bright flash and back, as it flies.
-            base = choose_color(base_colors)
+            base = random.choice(base_colors)
             swarm_gradient = Gradient([base, flash], [7])
             mirror: list[Color] = []
             for color in swarm_gradient.spectrum:
@@ -111,20 +111,20 @@ class Swarm:
         for color in mirror:
             flight.add_frame(symbol, 1, color)
         character.add_scene(flight)
-        names: list[str] = []
+        names = []
         paths: list[Path] = []
         area_number = 0
         for coords in areas.values():
             name = f"{area_number}_swarm_area"
             origin = Path(0.4)
             origin.ease = out_sine
-            origin.add_waypoint(coords[random.randint(0, len(coords) - 1)])
+            origin.add_waypoint(random.choice(coords))
             names.append(name)
             paths.append(origin)
             for _ in range(2):
                 wander = Path(0.18)
                 wander.ease = in_out_sine
-                wander.add_waypoint(coords[random.randint(0, len(coords) - 1)])
+                wander.add_waypoint(random.choice(coords))
                 names.append(str(len(names)))
                 paths.append(wander)
             area_number += 1

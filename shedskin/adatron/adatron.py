@@ -40,6 +40,8 @@ class Protein:
         self.size = size
         self.sequence = sequence
         self.type = type
+        self.local_composition = {}
+        self.global_composition = {}
         self.extract_composition()
 
     def extract_composition(self) -> None:
@@ -90,7 +92,7 @@ def create_tables() -> tuple[Own[list[list[float]]], Own[list[list[int32]]]]:
     for protein in PROTEINS:
         if protein.type == BLIND:
             continue
-        labels: list[int32] = [-1] * 4
+        labels = [-1] * 4
         # Invert the sign of the label our protein belongs to.
         labels[protein.type] *= -1
         label_table.append(labels)
@@ -116,9 +118,9 @@ def train_adatron(kernel_table: list[list[float]], label_table: list[list[int32]
     tolerance = 0.5
     alphas: list[list[float]] = [([0.0] * len(kernel_table)) for _ in range(len(label_table[0]))]
     betas: list[list[float]] = [([0.0] * len(kernel_table)) for _ in range(len(label_table[0]))]
-    bias: list[float] = [0.0] * len(label_table[0])
-    labelalphas: list[float] = [0.0] * len(kernel_table)
-    max_differences: list[tuple[float, int32]] = [(0.0, 0)] * len(label_table[0])
+    bias = [0.0] * len(label_table[0])
+    labelalphas = [0.0] * len(kernel_table)
+    max_differences = [(0.0, 0)] * len(label_table[0])
     for iteration in range(10*len(kernel_table)):
         print(f"Starting iteration {iteration}...")
         if iteration == 20: # XXX shedskin test
@@ -162,7 +164,7 @@ def calculate_error(alphas: list[list[float]], bias: list[float],
             predictions[klass][col_counter] = prediction + bias[klass]
 
     for col_counter in range(len(kernel_table)):
-        current_predictions: list[float] = []
+        current_predictions = []
         error = 0
         for row_counter in range(len(label_table[0])):
             current_predictions.append(predictions[row_counter][col_counter])

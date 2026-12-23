@@ -39,8 +39,7 @@ viewer will open it; `pnmtopng oliva.pgm > oliva.png` converts it.
 
 **Annotations:** signatures on both methods and on `oliva()`'s twelve parameters,
 class-level field declarations (TurboPython stores fields inline and has no
-`__dict__`), and element types on `a`, `b`, `out_line` and the unused
-`image_matrix`, where a repeated literal would otherwise pin a narrower type.
+`__dict__`), and element types on `out_line` and the unused `image_matrix`.
 
 The model itself — the reaction–diffusion loop, its constants, the boundary
 handling and the output format — is untouched.
@@ -57,8 +56,9 @@ handling and the output format — is untouched.
   `print(..., file=...)` header calls with string building and moves the
   final `close()` to the caller. The class keeps all its bookkeeping — row
   count, width, the header-on-first-row logic and both asserts — unchanged.
-  A `TextIO` *parameter* works; only the field form fails. Not filed upstream
-  yet; move the handle back into the class once fixed.
+  A `TextIO` *parameter* works; only the field form fails. Tracked in
+  tpy-lang's `BUGS.md` (`textio-field-store-rejects`); move the handle back into
+  the class once fixed.
 
 ## Notes
 

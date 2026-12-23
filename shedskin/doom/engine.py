@@ -7,12 +7,12 @@ from typing import Final
 from tpy import int32, Own, Ptr, uint8, readonly
 from tplib import Box
 
-WIDTH: Final[int32] = 800
-HEIGHT: Final[int32] = 600
+WIDTH: Final = 800
+HEIGHT: Final = 600
 
 WIDTH_2 = WIDTH//2
 HEIGHT_2 = HEIGHT//2
-HEIGHT_INV: Final[float] = 1.0 / WIDTH
+HEIGHT_INV: Final = 1.0 / WIDTH
 
 TAN_45_DEG = math.tan(math.radians(45))
 

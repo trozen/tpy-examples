@@ -82,22 +82,22 @@ def _sdl_get_ticks() -> uint32: ...
 def _sdl_delay(ms: uint32) -> None: ...
 
 # -- SDL constants ---------------------------------------------------------
-_INIT_VIDEO: int32 = 0x20
-_WINDOWPOS_CENTERED: int32 = 0x2FFF0000
-_WINDOW_SHOWN: int32 = 0x4
-_RENDERER_ACCELERATED: int32 = 0x2
-_PIXELFORMAT_ARGB8888: int32 = 0x16362004
-_TEXTUREACCESS_STREAMING: int32 = 1
-_QUIT: int32 = 0x100
-_EVENT_SIZE: int32 = 56  # sizeof(SDL_Event); only the leading Uint32 is read
+_INIT_VIDEO: Final = 0x20
+_WINDOWPOS_CENTERED: Final = 0x2FFF0000
+_WINDOW_SHOWN: Final = 0x4
+_RENDERER_ACCELERATED: Final = 0x2
+_PIXELFORMAT_ARGB8888: Final = 0x16362004
+_TEXTUREACCESS_STREAMING: Final = 1
+_QUIT: Final = 0x100
+_EVENT_SIZE: Final = 56  # sizeof(SDL_Event); only the leading Uint32 is read
 
 # Scancodes -- what SDL_GetKeyboardState is indexed by.
-K_UP: Final[int32] = 82
-K_DOWN: Final[int32] = 81
-K_LEFT: Final[int32] = 80
-K_RIGHT: Final[int32] = 79
-K_LCTRL: Final[int32] = 224
-K_q: int32 = 20
+K_UP: Final = 82
+K_DOWN: Final = 81
+K_LEFT: Final = 80
+K_RIGHT: Final = 79
+K_LCTRL: Final = 224
+K_q: Final = 20
 
 
 class Screen:

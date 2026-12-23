@@ -1,8 +1,8 @@
 from typing import Final
 from tpy import int32
 
-WIDTH: Final[int32] = 10
-HEIGHT: Final[int32] = 8
+WIDTH: Final = 10
+HEIGHT: Final = 8
 
 class Grid:
     cells: list[int32]

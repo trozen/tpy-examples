@@ -68,7 +68,7 @@ class Printer:
         for line in self.term.grouped(Grouping.ROW_TOP_TO_BOTTOM, include_fill=True):
             row = Row()
             # A blank line prints as one space; others stop at their last character.
-            printed: list[int32] = []
+            printed = []
             right_extent = 0
             for char_id in line:
                 character = self.term.chars[char_id]
@@ -107,7 +107,7 @@ class Printer:
             for char_id in row.untyped:
                 if not self.term.chars[char_id].is_fill:
                     left_extent = min(left_extent, self.term.chars[char_id].input_coord.column)
-            kept: list[int32] = []
+            kept = []
             for char_id in row.untyped:
                 column = self.term.chars[char_id].input_coord.column
                 if left_extent <= column <= self.term.canvas.text_right:

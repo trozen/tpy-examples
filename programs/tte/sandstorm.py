@@ -10,7 +10,7 @@ from tpy import int32, Own
 
 from engine import EventKind, ParticlePool, Path, Scene, Terminal
 from geometry import Coord
-from graphics import Gradient, adjust_brightness, choose_color, hex_colors
+from graphics import Gradient, adjust_brightness, hex_colors
 
 SAND_COLORS = ["d9ccb0", "cbbb9b", "bcab8a", "ab9b7c"]
 WIND_SYMBOLS = ["*", "'", "`", "¤", "•", "°", "·", ".", ","]
@@ -81,7 +81,7 @@ class Sandstorm:
         for char_id in text:
             character = self.term.chars[char_id]
             home = character.input_coord
-            sand = choose_color(sand_colors)
+            sand = random.choice(sand_colors)
             character.set_appearance(random.choice(WIND_SYMBOLS), sand)
             restless = Scene("restless", looping=True)
             for _ in range(6):
@@ -117,7 +117,7 @@ class Sandstorm:
     def blow(self, strength: float) -> None:
         """A grain of sand, flying fast across the canvas, falling a little."""
         grain, _ = self.wind.acquire(self.term)
-        sand = choose_color(hex_colors(SAND_COLORS))
+        sand = random.choice(hex_colors(SAND_COLORS))
         character = self.term.chars[grain]
         symbol = random.choice(WIND_SYMBOLS)
         shade = random.uniform(0.5, 1.0)

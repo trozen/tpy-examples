@@ -76,11 +76,8 @@ in that example's README; file them, then revert the workaround once fixed.
 
 Nothing outstanding. collatz's two list gaps went to the tpy-lang release
 session on 2026-09-29 and are filed as
-`prebound-list-rebound-in-loop-from-comprehension`, together with a proposal to
-allow lossless `int32` -> `int64` widening, which would drop most of collatz's
-`int64(...)` conversions (recorded on tpy-lang's "Sub-default-int arithmetic"
-decision entry). Everything found so far has an upstream entry, named in the
-README of the example that works around it. The exception is the list of
+`prebound-list-rebound-in-loop-from-comprehension`. Everything found so far has
+an upstream entry, named in the README of the example that works around it. The exception is the list of
 smaller code-generator gaps in `programs/tte`'s README, most of which were never
 filed one by one.
 

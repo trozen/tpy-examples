@@ -12,8 +12,8 @@ from graphics import Color, Direction, Gradient, adjust_brightness, hex_colors
 BEAM_ROW_SYMBOLS = ["▂", "▁", "_"]
 BEAM_COLUMN_SYMBOLS = ["▌", "▍", "▎", "▏"]
 BEAM_DELAY = 6
-BEAM_ROW_SPEED_RANGE: Final[tuple[int32, int32]] = (15, 60)
-BEAM_COLUMN_SPEED_RANGE: Final[tuple[int32, int32]] = (9, 15)
+BEAM_ROW_SPEED_RANGE: Final = (15, 60)
+BEAM_COLUMN_SPEED_RANGE: Final = (9, 15)
 BEAM_GRADIENT_STOPS = ["ffffff", "00D1FF", "8A008A"]
 BEAM_GRADIENT_STEPS = [2, 6]
 BEAM_GRADIENT_FRAMES = 2
@@ -142,7 +142,7 @@ class Beams:
                 for _ in range(int(self.groups[group_id].counter)):
                     if not self.groups[group_id].complete():
                         self.light_next(group_id)
-            still_lighting: list[int32] = []
+            still_lighting = []
             for group_id in self.active:
                 if not self.groups[group_id].complete():
                     still_lighting.append(group_id)

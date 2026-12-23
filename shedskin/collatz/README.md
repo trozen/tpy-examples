@@ -19,15 +19,13 @@ The original states no license.
 
 - Annotated the two functions: `step(n: int64, extra: bool = False) -> int64`
   and `main() -> None`.
-- **The 64-bit integers are spelled out.** Shed Skin builds this program with
-  `--int64`, which makes every integer 64-bit. In TurboPython an unannotated
-  integer literal is an `int32`, and an `int32` and an `int64` do not mix in one
-  expression: `K - c`, `n >> K` and `steps += ...` are refused when their operands
-  differ in width. So the values that meet the collatz numbers are annotated
-  `int64`: `N`, `K`, the two lookup tables `lookup_multistep` and `lookup_c`,
-  and the `steps` counter. `main` uses `steps` in two loops, and the annotation
-  goes on its first binding, in the loop that fills `lookup_tail`; the search
-  loop reuses the same 64-bit local. Everything else is inferred from those.
+- **The search limit `N` is annotated `int64`.** Shed Skin builds this program
+  with `--int64`, which makes every integer 64-bit. In TurboPython an
+  unannotated integer literal is an `int32`, too narrow for the numbers a
+  Collatz sequence climbs to. With `N` 64-bit, the loop variable `n` that runs up
+  to it is too, and an `int32` operand widens to `int64` where the two meet, so
+  the rest needs no annotation. Without it the program stops with an
+  `OverflowError` rather than printing wrong records.
 - `t0` is initialised before the timing loop. The original assigns it only at
   `n == 5`, which the compiler cannot prove is always reached.
 - The two formatted lines became f-strings — see below.

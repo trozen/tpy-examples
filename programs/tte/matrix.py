@@ -8,7 +8,7 @@ from tpy import int32, Own
 
 from engine import Grouping, Scene, Terminal
 from geometry import Coord
-from graphics import (Color, Direction, Gradient, adjust_brightness, choose_color, hex_color,
+from graphics import (Color, Direction, Gradient, adjust_brightness, hex_color,
                       hex_colors)
 
 RAIN_SYMBOLS = ["2", "5", "9", "8", "Z", "*", ")", ":", ".", '"', "=", "+", "-", "¦", "|", "_",
@@ -17,8 +17,8 @@ RAIN_SYMBOLS = ["2", "5", "9", "8", "Z", "*", ")", ":", ".", '"', "=", "+", "-",
                 "ﾘ", "ﾜ"]
 HIGHLIGHT_COLOR = "dbffdb"
 RAIN_COLOR_GRADIENT = ["92be92", "185318"]
-RAIN_FALL_DELAY_RANGE: Final[tuple[int32, int32]] = (2, 15)
-RAIN_COLUMN_DELAY_RANGE: Final[tuple[int32, int32]] = (3, 9)
+RAIN_FALL_DELAY_RANGE: Final = (2, 15)
+RAIN_COLUMN_DELAY_RANGE: Final = (3, 9)
 # TTE rains for 15 seconds of wall-clock time. Counting frames instead, at
 # TTE's 60 per second, makes a run the same whatever the terminal's speed.
 RAIN_FRAMES = 15 * 60
@@ -89,7 +89,7 @@ class RainColumn:
             tail.set_appearance(tail.visual.symbol, adjust_brightness(shade, 0.65))
 
     def drop(self, term: Terminal) -> None:
-        still_on_canvas: list[int32] = []
+        still_on_canvas = []
         for char_id in self.visible:
             character = term.chars[char_id]
             character.move_to(Coord(character.coord.column, character.coord.row - 1))
@@ -111,13 +111,13 @@ class RainColumn:
                 if self.visible:
                     previous = term.chars[self.visible[len(self.visible) - 1]]
                     previous.set_appearance(previous.visual.symbol,
-                                            choose_color(rain_colors.spectrum))
+                                            random.choice(rain_colors.spectrum))
                 term.set_visible(next_id, True)
                 self.visible.append(next_id)
             elif self.visible:
                 head = term.chars[self.visible[len(self.visible) - 1]]
                 if head.visual.fg is not None and head.visual.fg == highlight:
-                    head.set_appearance(head.visual.symbol, choose_color(rain_colors.spectrum))
+                    head.set_appearance(head.visual.symbol, random.choice(rain_colors.spectrum))
                 if self.hold_time:
                     self.hold_time -= 1
                 elif self.phase == "rain":
@@ -135,7 +135,7 @@ class RainColumn:
             if random.random() < SYMBOL_SWAP_CHANCE:
                 symbol = random.choice(RAIN_SYMBOLS)
             if random.random() < COLOR_SWAP_CHANCE:
-                character.set_appearance(symbol, choose_color(rain_colors.spectrum))
+                character.set_appearance(symbol, random.choice(rain_colors.spectrum))
             else:
                 character.set_symbol(symbol)
 
@@ -183,10 +183,9 @@ class Matrix:
             for color in resolve_gradient.spectrum:
                 resolve.add_frame(character.input_symbol, FINAL_GRADIENT_FRAMES, color)
             character.add_scene(resolve)
-        columns = self.term.grouped(Grouping.COLUMN_LEFT_TO_RIGHT, include_fill=True)
-        while columns:
+        for column in self.term.grouped(Grouping.COLUMN_LEFT_TO_RIGHT, include_fill=True):
             self.pending.append(len(self.columns))
-            self.columns.append(RainColumn(self.term, columns.pop(0)))
+            self.columns.append(RainColumn(self.term, column))
         random.shuffle(self.pending)
 
     def step(self) -> bool:
@@ -228,7 +227,7 @@ class Matrix:
                 elif not column.visible:
                     column.setup(self.term, self.phase)
                     self.pending.append(column_id)
-        still_raining: list[int32] = []
+        still_raining = []
         for column_id in self.active:
             if self.columns[column_id].visible:
                 still_raining.append(column_id)
@@ -269,7 +268,7 @@ class Matrix:
                         self.term.chars[char_id].activate_scene("resolve")
                         self.term.activate(char_id)
             self.resolve_delay = RESOLVE_DELAY
-        still_resolving: list[int32] = []
+        still_resolving = []
         for column_id in self.full:
             if self.columns[column_id].visible:
                 still_resolving.append(column_id)

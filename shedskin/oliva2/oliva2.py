@@ -89,8 +89,8 @@ def oliva(nx: int32 = 640,   # Length of the computed screen matrix (number of c
     # ----------- Initial condition  --------------------------
     image_matrix: list[float] = []   # image_matrix will become an array[ny][nx] of float
     c = 0.5             # Hormone-concentration, homogeneous in all cells
-    a: list[float] = [0.0] * (nx+1)  # Activator, general initial concentration
-    b: list[float] = [0.1] * (nx+1)  # Inhibitor, general initial concentration
+    a = [0.0] * (nx+1)  # Activator, general initial concentration
+    b = [0.1] * (nx+1)  # Inhibitor, general initial concentration
     # z = fluctuation of the autocatalysis
     #z = [uniform(ra*0.96, ra*1.04) for i in xrange(nx)] # Not possible with SS yet
     z = [ra * (0.96 + 0.08 * random()) for i in range(nx)]

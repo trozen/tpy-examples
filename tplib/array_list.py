@@ -13,7 +13,7 @@ class Point:
 
 
 def sum_ints(lst: ArrayList[int32, 16]) -> int32:
-    total: int32 = 0
+    total = 0
     for i in range(len(lst)):
         total = total + lst[i]
     return total
@@ -80,7 +80,7 @@ def main() -> None:
     print(from_span[2])              # 30
     
     # --- Construct from dict
-    d = dict([("one", int32(1)), ("two", int32(2)), ("three", int32(3))])
+    d = dict([("one", 1), ("two", 2), ("three", 3)])
     from_dict = ArrayList[tuple[str, int32], 16](d.items())
     for d_key in from_dict:
         print(d_key)

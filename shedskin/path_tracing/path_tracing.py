@@ -10,7 +10,7 @@ from tplib import Box
 # http://29a.ch/2010/5/17/path-tracing-a-cornell-box-in-javascript
 # converted to Python by <anonymous>
 
-ITERATIONS: Final[int32] = 10  # should be much higher for good quality
+ITERATIONS: Final = 10  # should be much higher for good quality
 
 
 class V3:
@@ -287,7 +287,7 @@ class Renderer:
         hit: Ptr[Body] = None
 
         for i in range(len(self.scene.objects)):
-            o: Ptr[Body] = self.scene.objects[i]
+            o = self.scene.objects[i]
             t = o.shape.intersect(ray)
             if t > 0 and t <= mint:
                 mint = t
@@ -393,7 +393,7 @@ if __name__ == '__main__':
         # one render at the requested quality, instead of the timing loop
         t0 = time.time()
         seed(0)
-        main(int32(int(argv[0])))
+        main(int(argv[0]))
         print()
         print(f'TIME {time.time()-t0:.2f}')
     else:

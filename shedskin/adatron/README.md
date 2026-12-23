@@ -1,7 +1,7 @@
 # adatron
 
 An Adatron support vector machine with a polynomial kernel, classifying proteins by
-subcellular location. ~203 lines.
+subcellular location. ~210 lines.
 
 ## Origin
 
@@ -26,10 +26,12 @@ This port needed more than the others in this directory. Every change is listed.
 - Signatures on all seven functions and both methods.
 - `Protein` gained class-level field declarations. TurboPython stores fields inline
   and has no `__dict__`, so every attribute must be declared.
-- Explicit element types where a literal would otherwise pin a narrower type:
-  `labels: list[int32] = [-1] * 4` (otherwise `list[IntLiteral(-1)]`),
-  and likewise for `bias`, `labelalphas`, `max_differences`, `alphas`, `betas`,
-  `predictions` and `current_predictions`.
+- `Protein.__init__` sets `local_composition` and `global_composition` to empty
+  before calling `extract_composition()`, which fills them. The original first
+  assigns them there; TurboPython would warn that until then they are empty
+  dictionaries, where CPython has no attribute yet.
+- Explicit element types on the nested tables `alphas`, `betas` and
+  `predictions`.
 - `PROTEINS: "list[Protein]" = []`. The annotation is **quoted deliberately**:
   module-level variable annotations are evaluated at runtime by CPython, and the
   declaration precedes `class Protein`, so an unquoted form raises `NameError`
@@ -66,9 +68,3 @@ it does.
 ## Notes
 
 Output is byte-identical to CPython.
-
-Two build warnings are expected and correct: `local_composition` and
-`global_composition` are assigned in `extract_composition()` rather than directly in
-`__init__`, so TurboPython notes they are default-constructed where CPython would
-not have created the attributes yet. Since `__init__` calls `extract_composition()`
-before anything reads them, behaviour matches.

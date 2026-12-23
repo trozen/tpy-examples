@@ -139,7 +139,7 @@ class Donut:
             self.draw(0.0, 0.0, scale, 1, 1, True, 0.0)
             covered = NOTHING not in self.shown
         self.close_scale = scale
-        nearest: list[float] = []
+        nearest = []
         for _ in range(width * height):
             nearest.append(0.0)
         points = self.surface(0.0, 0.0, scale, 1, 1)
@@ -209,7 +209,7 @@ class Donut:
         `reveal` of the way to that character's moment. Points facing away
         from the light are left out, as donut.c leaves them out, unless
         `unlit` or the text shows on them."""
-        depth: list[float] = []
+        depth = []
         for i in range(len(self.shown)):
             depth.append(0.0)
             self.shown[i] = NOTHING

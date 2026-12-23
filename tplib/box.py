@@ -1,6 +1,6 @@
 # Box example: using tplib's heap-allocated owning container.
 from dataclasses import dataclass
-from tpy import int32, Own, dynamic
+from tpy import int32, dynamic
 from tplib import Box
 from typing import Protocol
 
@@ -51,19 +51,19 @@ class Square(Shape):
 
 def main() -> None:
     # --- Basic usage with int32 ---
-    b = Box(int32(42))
+    b = Box(42)
     print(b)                          # Box(42)
-    b.set(int32(100))
+    b.set(100)
     print("after set:", b)            # Box(100)
 
     # --- Clone (Box is non-copyable, clone is explicit) ---
     c = b.clone()
-    c.set(int32(999))
+    c.set(999)
     print("original:", b)             # Box(100) (unchanged)
     print("clone:", c)                # Box(999)
 
     # --- take() consumes the box, returning the owned value ---
-    val: int32 = c.take()
+    val = c.take()
     print("taken:", val)              # 999
     # c is consumed here -- any further use would be a compile error
 
@@ -76,11 +76,11 @@ def main() -> None:
     bp = Box(Point(3, 4))
     print(bp)                         # Box(Point(x=3, y=4))
 
-    pt: Point = bp.take()
+    pt = bp.take()
     print("taken point:", pt.x, pt.y) # 3 4
 
     # --- Temporaries work too ---
-    print("temp:", Box(int32(77)).take())  # 77
+    print("temp:", Box(77).take())  # 77
 
     # --- Covariant: Box[Circle] -> Box[Shape] ---
     print_area(Box(Circle(5.0)))      # 78.5

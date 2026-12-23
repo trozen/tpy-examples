@@ -60,7 +60,7 @@ def _cyclic_distribution(larger: int32, smaller: int32) -> Own[list[int32]]:
     overflow_used = False
     smaller_index = 0
     current_repeat = 0
-    pairing: list[int32] = []
+    pairing = []
     for _ in range(larger):
         if current_repeat >= repeat_factor:
             if overflow_count:
@@ -641,7 +641,7 @@ def split_characters(text: str) -> Own[list[str]]:
     """Split text into characters by decoding its UTF-8 bytes one sequence at a
     time; TurboPython strings index by byte (README)."""
     data = text.encode()
-    characters: list[str] = []
+    characters = []
     i = 0
     while i < len(data):
         lead = data[i]
@@ -662,7 +662,7 @@ def text_rows(text: str, tab_width: int32 = 4) -> Own[list[list[str]]]:
     rows: list[list[str]] = []
     lines = text.replace("\r", "").split("\n")
     for line in lines:
-        row: list[str] = []
+        row = []
         characters = split_characters(line)
         for character in characters:
             if character == "\t":
@@ -758,7 +758,7 @@ class Terminal:
             for char_id in self.fill_ids:
                 coord = self.chars[char_id].input_coord
                 keyed.append((-coord.row, coord.column, char_id))
-        ids: list[int32] = []
+        ids = []
         for key in sorted(keyed):
             ids.append(key[2])
         return ids
@@ -797,7 +797,7 @@ class Terminal:
     def neighbors(self, char_id: int32) -> Own[list[int32]]:
         """The characters north, south, west and east of `char_id`, where they exist."""
         coord = self.chars[char_id].input_coord
-        found: list[int32] = []
+        found = []
         column = coord.column
         row = coord.row
         for neighbor_coord in [Coord(column, row + 1), Coord(column, row - 1),
@@ -852,7 +852,7 @@ class Terminal:
 
     def prune(self) -> None:
         """Forget characters that have stopped animating."""
-        still_active: list[int32] = []
+        still_active = []
         for char_id in self.active_ids:
             character = self.chars[char_id]
             if character.is_animating():
@@ -879,7 +879,7 @@ class Terminal:
         width = self.canvas.right
         cells: list[list[str]] = []
         for _ in range(height):
-            blank_row: list[str] = []
+            blank_row = []
             for _ in range(width):
                 blank_row.append(" ")
             cells.append(blank_row)
@@ -897,7 +897,7 @@ class Terminal:
                 column = character.coord.column
                 if 1 <= row <= height and 1 <= column <= width:
                     cells[row - 1][column - 1] = character.visual.formatted
-        lines: list[str] = []
+        lines = []
         for row_cells in reversed(cells):
             lines.append("".join(row_cells))
         return "\n".join(lines)
@@ -931,7 +931,7 @@ class ParticlePool:
 
     def fill(self, term: Terminal, count: int32) -> Own[list[int32]]:
         """Create `count` particles up front; returns them for setting up."""
-        created: list[int32] = []
+        created = []
         for _ in range(count):
             char_id = self._create(term)
             self.available.append(char_id)

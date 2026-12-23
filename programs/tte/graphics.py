@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-import random
 from enum import Enum
 
 from tpy import int32, Own, ValueType
@@ -43,11 +42,6 @@ def hex_colors(texts: list[str]) -> Own[list[Color]]:
     for text in texts:
         parsed.append(hex_color(text))
     return parsed
-
-
-def choose_color(colors: list[Color]) -> Color:
-    """random.choice, for a list of colors (README, "TurboPython bugs worked around")."""
-    return colors[random.randint(0, len(colors) - 1)]
 
 
 def fg_sequence(color: Color) -> str:

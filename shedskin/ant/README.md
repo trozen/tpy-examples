@@ -22,9 +22,8 @@ The original states no license.
 
 ## Changes from the original
 
-- **Signatures annotated** on all nine functions, plus element types on the two
-  empty-list locals (`m`, `bestPath`) where the literal alone gives nothing to
-  infer from.
+- **Signatures annotated** on all nine functions, plus the element type of the
+  empty `bestPath`, where the literal alone gives nothing to infer from.
 
 - **`randomMatrix` fills each row before appending it.** The original appends `sm`
   to `m` and *then* fills it, relying on CPython aliasing the same list object.
@@ -62,8 +61,8 @@ The original states no license.
 - **A slice cannot be concatenated.** `wrappedPath` builds the rotated list
   directly instead of `path[1:] + [path[0]]`: a slice is a non-owning `Span`,
   and there is no `+` between a `Span` and a list (`Invalid operand types for
-  '+': Span[int32] and PendingList[int32, 1]`). Not filed upstream yet; restore
-  the expression once there is one.
+  '+': Span[int32] and PendingList[int32, 1]`). Tracked in tpy-lang's `BUGS.md`
+  (`slice-concat-list-rejects`); restore the expression once there is one.
 
 ## Notes
 

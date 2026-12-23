@@ -39,13 +39,13 @@ from tpy import copy, int32, Own
 # int * int * int -> Matrix
 def randomMatrix(n: int32, upperBound: int32, seed: int32) -> Own[list[list[float]]]:
     random.seed(seed)
-    m: list[list[float]] = []
+    m = []
     for r in range(n):
         # The original appends sm to m and *then* fills it, relying on CPython
         # aliasing the same list. TurboPython containers own what they store, so
         # the row is filled first and appended once complete -- same result in
         # both runtimes.
-        sm: list[float] = []
+        sm = []
         for c in range(n):
              sm.append(upperBound * random.random())
         m.append(sm)

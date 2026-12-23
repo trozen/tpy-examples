@@ -72,7 +72,7 @@ class Rings:
         final_gradient = Gradient(hex_colors(FINAL_GRADIENT_STOPS), FINAL_GRADIENT_STEPS)
         final_colors = self.term.text_colors(final_gradient, Direction.VERTICAL)
         ring_colors = hex_colors(RING_COLORS)
-        pending: list[int32] = []
+        pending = []
         for char_id in self.term.characters():
             character = self.term.chars[char_id]
             home = character.input_coord
@@ -148,7 +148,7 @@ class Rings:
         coords = find_coords_in_rect(origin, self.ring_gap)
         drift = Path(0.14, loop=True)
         for _ in range(5):
-            drift.add_waypoint(coords[random.randint(0, len(coords) - 1)])
+            drift.add_waypoint(random.choice(coords))
         character = self.term.chars[char_id]
         character.remove_path("disperse")
         character.add_path("disperse", drift)

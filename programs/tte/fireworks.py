@@ -8,7 +8,7 @@ from tpy import int32, Own
 from easing import in_out_quart, out_circ, out_expo
 from engine import Path, Scene, Sync, Terminal
 from geometry import Coord, extrapolate_along_ray, find_coords_in_circle
-from graphics import Color, Direction, Gradient, choose_color, hex_colors
+from graphics import Color, Direction, Gradient, hex_colors
 
 FIREWORK_COLORS = ["88f7e2", "44d492", "f5eb67", "ffa15c", "fa233e"]
 FIREWORK_SYMBOL = "o"
@@ -38,7 +38,7 @@ class Fireworks:
     def prepare_paths(self) -> None:
         """Group the text into shells, each launched from a random point on the
         bottom edge, bursting at its apex and falling to the text."""
-        shell: list[int32] = []
+        shell = []
         origin = Coord(0, 0)
         burst: list[Coord] = []
         for char_id in self.term.characters():
@@ -58,7 +58,7 @@ class Fireworks:
             apex.add_waypoint(origin)
             explode = Path(random.uniform(0.2, 0.4))
             explode.ease = out_circ
-            burst_to = burst[random.randint(0, len(burst) - 1)]
+            burst_to = random.choice(burst)
             explode.add_waypoint(burst_to)
             bloom_control = extrapolate_along_ray(origin, burst_to, self.explode_distance // 2)
             bloom = Coord(bloom_control.column, max(1, bloom_control.row - 7))
@@ -80,7 +80,7 @@ class Fireworks:
         firework_colors = hex_colors(FIREWORK_COLORS)
         white = Color(255, 255, 255)
         for shell in self.shells:
-            shell_color = choose_color(firework_colors)
+            shell_color = random.choice(firework_colors)
             shell_gradient = Gradient([shell_color, white, shell_color], [5])
             for char_id in shell:
                 character = self.term.chars[char_id]
